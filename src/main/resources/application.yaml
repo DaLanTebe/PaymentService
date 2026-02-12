@@ -1,1 +1,64 @@
-spring.application.name=PaymentService
+spring:
+  application:
+    name: PaymentService
+
+  # PostgreSQL Configuration
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  # JPA Configuration
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  # MongoDB Configuration
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/payment_events
+      database: payment_events
+      auto-index-creation: true
+
+  # Security OAuth2 Configuration (для Keycloak)
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8081/realms/payment-realm
+          jwk-set-uri: http://localhost:8081/realms/payment-realm/protocol/openid-connect/certs
+
+# Keycloak Configuration (для Spring Boot Starter)
+keycloak:
+  realm: payment-realm
+  auth-server-url: http://localhost:8081
+  ssl-required: external
+  resource: payment-service
+  bearer-only: true
+  public-client: true
+  credentials:
+    secret: ${KEYCLOAK_CLIENT_SECRET:}
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+logging:
+  level:
+    com.payment.paymentservice: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
+    org.springframework.security: DEBUG  # Добавьте для отладки Security

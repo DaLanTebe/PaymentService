@@ -1,0 +1,12 @@
+{
+  "realm": "payment-realm",
+  "auth-server-url": "http://localhost:8081/",
+  "ssl-required": "external",
+  "resource": "payment-service",
+  "verify-token-audience": true,
+  "credentials": {
+    "secret": "${keycloak.credentials.secret}"
+  },
+  "confidential-port": 0,
+  "policy-enforcer": {}
+}

@@ -7,9 +7,13 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
 @Repository
-public interface UserRepo extends JpaRepository<UserProfile, Long> {
-    Optional<UserProfile> findByUsername(String username);
+public interface UserProfileRepo extends JpaRepository<UserProfile, Long> {
+
+    Optional<UserProfile> findByKeycloakId(String keycloakId);
+
     Optional<UserProfile> findByEmail(String email);
-    boolean existsByUsername(String username);
+
+    boolean existsByKeycloakId(String keycloakId);
+
     boolean existsByEmail(String email);
 }
