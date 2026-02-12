@@ -1,0 +1,5 @@
+Apache Tomcat MongoDB Jenkins SOAP Spring Data JPA Spring MVC AOP JWT OAuth2 Security Kubernetes оптимизации производительности настроил connection pooling
+Разработка модулей отчетности и аналитики, работа со сложными SQL-запросами Интеграция с внешними API и банковскими системами (REST, SOAP)
+Реализация бизнес-логики модулей управления документами и workflow Flyway Оптимизация производительности критических компонентов, работа с большими объемами данных
+Разработка сервисов обработки платежей и управления заказами Реализация аутентификации и авторизации через OAuth2 и JWT
+Создание REST API для интеграции с внешними системами spring jdbc Redis Webhook URL TestCContainers Hibernate
